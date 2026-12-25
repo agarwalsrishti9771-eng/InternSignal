@@ -1,0 +1,49 @@
+posting_id,title,employer,industry,location,work_mode,date_collected,source_url,authorization_text,expected_signal,is_sample
+S001,Data Analyst Intern,Sample Employer 01,Technology,"New York, NY",Hybrid,,,F-1 students eligible for CPT are welcome to apply.,Green,1
+S002,Business Intelligence Intern,Sample Employer 02,Technology,Remote,Remote,,,Applicants must be authorized to work in the United States.,Grey,1
+S003,Product Analytics Intern,Sample Employer 03,Technology,"San Francisco, CA",Hybrid,,,We accept candidates on CPT or OPT. We are not able to sponsor H-1B visas for this role.,Green,1
+S004,Software Engineering Intern,Sample Employer 04,Technology,"Seattle, WA",On-site,,,Candidates must be authorized to work without sponsorship now or in the future.,Grey,1
+S005,Data Engineering Intern,Sample Employer 05,Technology,"Austin, TX",Remote,,,Visa sponsorship is available for qualified candidates.,Green,1
+S006,UX Research Intern,Sample Employer 06,Technology,"New York, NY",Hybrid,,,Help our team run interviews and summarize findings for the product group.,Grey,1
+S007,Machine Learning Intern,Sample Employer 07,Technology,"Boston, MA",On-site,,,International students are encouraged to apply.,Green,1
+S008,IT Support Intern,Sample Employer 08,Technology,"Newark, NJ",On-site,,,We do not accept CPT or OPT for this internship.,Red,1
+S009,Investment Analyst Intern,Sample Employer 09,Finance,"New York, NY",On-site,,,This position is not eligible for visa sponsorship.,Grey,1
+S010,Risk Analytics Intern,Sample Employer 10,Finance,"New York, NY",Hybrid,,,"You must not require sponsorship for employment, now or in the future.",Grey,1
+S011,Audit Intern,Sample Employer 11,Finance,"Chicago, IL",On-site,,,Applicants must be U.S. citizens or lawful permanent residents.,Red,1
+S012,Financial Planning Intern,Sample Employer 12,Finance,"New York, NY",Hybrid,,,Our program supports F-1 CPT with the required offer letter.,Green,1
+S013,Compliance Intern,Sample Employer 13,Finance,"Charlotte, NC",On-site,,,Unrestricted authorization to work in the U.S. is needed at the start date.,Grey,1
+S014,Credit Risk Intern,Sample Employer 14,Finance,"New York, NY",Hybrid,,,We are unable to sponsor or take over sponsorship of an employment visa.,Grey,1
+S015,FinTech Operations Intern,Sample Employer 15,Finance,Remote,Remote,,,CPT is okay. Please tell us your expected dates.,Green,1
+S016,Treasury Intern,Sample Employer 16,Finance,"Jersey City, NJ",Hybrid,,,Students on F-1 visas will not be considered for this role.,Red,1
+S017,Healthcare Data Intern,Sample Employer 17,Healthcare,"New York, NY",Hybrid,,,We welcome international students who can work through CPT.,Green,1
+S018,Clinical Operations Intern,Sample Employer 18,Healthcare,"Philadelphia, PA",On-site,,,Proof of eligibility to work in the United States is collected on day one.,Grey,1
+S019,Public Health Research Intern,Sample Employer 19,Healthcare,"New York, NY",Hybrid,,,Support a community survey project and prepare weekly summaries.,Grey,1
+S020,Health Policy Intern,Sample Employer 20,Healthcare,"Washington, DC",Hybrid,,,"We hire regardless of race, religion, citizenship status or national origin.",Grey,1
+S021,Revenue Cycle Intern,Sample Employer 21,Healthcare,Remote,Remote,,,No visa sponsorship is offered for internships.,Grey,1
+S022,Biostatistics Intern,Sample Employer 22,Healthcare,"Boston, MA",On-site,,,OPT and CPT candidates will be considered.,Green,1
+S023,Strategy Consulting Intern,Sample Employer 23,Consulting,"New York, NY",Hybrid,,,"Candidates must be a U.S. citizen, permanent resident, or otherwise authorized to work in the U.S.",Grey,1
+S024,Management Consulting Intern,Sample Employer 24,Consulting,"Chicago, IL",On-site,,,We will sponsor eligible interns who convert to full-time roles.,Green,1
+S025,Operations Consulting Intern,Sample Employer 25,Consulting,"Atlanta, GA",Hybrid,,,We do not sponsor work visas.,Grey,1
+S026,Analytics Consulting Intern,Sample Employer 26,Consulting,"New York, NY",Hybrid,,,Open to F-1 students with CPT authorization from their school.,Green,1
+S027,Public Sector Consulting Intern,Sample Employer 27,Consulting,"Washington, DC",On-site,,,Must be able to obtain a security clearance.,Red,1
+S028,Sustainability Consulting Intern,Sample Employer 28,Consulting,Remote,Remote,,,Write short briefs on emissions data for client teams.,Grey,1
+S029,Policy Research Intern,Sample Employer 29,Government,"Washington, DC",On-site,,,U.S. citizenship is required.,Red,1
+S030,City Data Intern,Sample Employer 30,Government,"New York, NY",Hybrid,,,You must have valid work authorization before starting.,Grey,1
+S031,Budget Analysis Intern,Sample Employer 31,Government,"Albany, NY",On-site,,,This internship is open only to U.S. citizens.,Red,1
+S032,Transportation Planning Intern,Sample Employer 32,Government,"New York, NY",Hybrid,,,International students may apply and CPT is accepted.,Green,1
+S033,Cybersecurity Intern,Sample Employer 33,Government,"Arlington, VA",On-site,,,Position requires U.S. citizenship and a background check.,Red,1
+S034,Aerospace Analytics Intern,Sample Employer 34,Defense and Engineering,"Denver, CO",On-site,,,"Under ITAR rules, applicants must be a U.S. person.",Red,1
+S035,Supply Chain Intern,Sample Employer 35,Defense and Engineering,"Huntsville, AL",On-site,,,Must be eligible for a security clearance. U.S. citizens only.,Red,1
+S036,Mechanical Engineering Intern,Sample Employer 36,Defense and Engineering,"Detroit, MI",On-site,,,Sponsorship is not available for this position.,Grey,1
+S037,Quality Engineering Intern,Sample Employer 37,Defense and Engineering,"Houston, TX",On-site,,,Employment is limited to U.S. citizens and green card holders.,Red,1
+S038,Systems Engineering Intern,Sample Employer 38,Defense and Engineering,"San Diego, CA",On-site,,,International students cannot be hired for this program.,Red,1
+S039,Marketing Analytics Intern,Sample Employer 39,Media and Retail,"New York, NY",Hybrid,,,We consider applicants on CPT and OPT.,Green,1
+S040,Social Media Intern,Sample Employer 40,Media and Retail,"Los Angeles, CA",Remote,,,Plan a content calendar and report on weekly engagement.,Grey,1
+S041,E-commerce Intern,Sample Employer 41,Media and Retail,"New York, NY",Hybrid,,,Applicants need the right to work in the U.S. We cannot provide sponsorship.,Grey,1
+S042,Merchandising Intern,Sample Employer 42,Media and Retail,"Columbus, OH",On-site,,,Eligible to work in the United States without employer sponsorship.,Grey,1
+S043,Audience Insights Intern,Sample Employer 43,Media and Retail,"New York, NY",Hybrid,,,F-1 candidates are eligible. No security clearance is needed.,Green,1
+S044,Program Evaluation Intern,Sample Employer 44,Nonprofit and Education,"New York, NY",Hybrid,,,Students on CPT do not need sponsorship and are welcome.,Green,1
+S045,Fundraising Analytics Intern,Sample Employer 45,Nonprofit and Education,Remote,Remote,,,Use donor data to help plan the spring campaign.,Grey,1
+S046,Education Research Intern,Sample Employer 46,Nonprofit and Education,"New York, NY",Hybrid,,,We have hosted international students before and are happy to sign CPT letters.,Green,1
+S047,Grants Intern,Sample Employer 47,Nonprofit and Education,"Washington, DC",Hybrid,,,"CPT students are welcome, but applicants must be U.S. citizens under the grant terms.",Grey,1
+S048,Student Services Intern,Sample Employer 48,Nonprofit and Education,"Boston, MA",On-site,,,Candidates must have work authorization for the full summer.,Grey,1

@@ -1,0 +1,109 @@
+{
+  "version": "1.1",
+  "how_it_works": "Rules run in this order: neutral, red, grey_sponsorship, green, grey_general. Text matched by an earlier rule is removed before later rules run, so 'CPT is not accepted' can never be read as 'CPT accepted'.",
+  "neutral": [
+    {
+      "id": "equal_opportunity",
+      "pattern": "(?:regardless of|without regard to|discriminat\\w*)[^.;]*",
+      "replace": " "
+    },
+    {
+      "id": "no_clearance_needed",
+      "pattern": "(?:\\bno|not require)[^.;]{0,20}security clearance[^.;]*",
+      "replace": " "
+    },
+    {
+      "id": "no_citizenship_needed",
+      "pattern": "(?:us )?citizenship (?:is )?not required|no (?:us )?citizenship requirement",
+      "replace": " "
+    },
+    {
+      "id": "citizen_or_authorized",
+      "pattern": "(?:must be |be )?(?:an? )?us citizens?[^.;]{0,80}\\bor (?:be |are |is )?(?:otherwise )?(?:legally )?(?:authorized|eligible) to work",
+      "replace": " authorized to work"
+    }
+  ],
+  "red": [
+    {
+      "id": "no_student_work_auth",
+      "label": "Says CPT, OPT or F-1 is not accepted",
+      "patterns": [
+        "\\b(?:not(?! only)|no|cannot|unable to|never)\\b(?:(?!\\b(?:but|however|require|need|needed|though|although)\\b)[^.;,]){0,60}\\b(?:cpt|opt(?! out| in)|f-?1|student visas?|international students?)\\b[^.;]*",
+        "\\b(?:cpt|opt(?! out| in)|f-?1|student visas?|international students?)\\b[^.;]{0,60}\\b(?:not (?:be )?(?:eligible|accepted|considered|supported|permitted)|ineligible|cannot)\\b[^.;]*",
+        "\\bsponsor\\w*\\b[^.;]{0,90}\\b(?:for example|such as|includ\\w*)[^.;]*\\b(?:f-?1|opt|cpt)\\b[^.;]*",
+        "\\b(?:cpt|opt)\\b[^.;]{0,30}\\brestricted forms?\\b[^.;]*"
+      ]
+    },
+    {
+      "id": "clearance_or_us_person",
+      "label": "Requires a clearance or U.S. person status",
+      "patterns": [
+        "\\b(?:must|able to|ability to|eligible to|eligible for|requires?|required)\\b[^.;]{0,50}security clearance[^.;]*",
+        "\\b(?:must be|be|requires?|only)\\s+(?:an? )?us persons?\\b[^.;]*",
+        "\\bus persons? (?:status|required|only)\\b[^.;]*",
+        "security clearance (?:is )?required\\b[^.;]*"
+      ]
+    },
+    {
+      "id": "citizen_or_green_card_only",
+      "label": "Limited to citizens or green card holders",
+      "patterns": [
+        "(?:must be|must hold|limited to|restricted to|(?<!not )\\bonly)\\b[^.;]{0,40}\\bus citizen[^.;]*",
+        "\\bus citizen(?:s|ship)?\\b[^.;]{0,60}\\b(?:only|required)\\b[^.;]*",
+        "requires? us citizenship[^.;]*"
+      ]
+    }
+  ],
+  "grey_sponsorship": [
+    {
+      "id": "no_future_sponsorship",
+      "label": "No sponsorship now or in the future",
+      "patterns": [
+        "(?:not|no|cannot|unable to|without)\\b[^.;]{0,60}sponsor\\w*[^.;]{0,40}\\bfuture",
+        "(?:not|no|cannot|unable to|without)\\b[^.;]{0,60}\\bfuture\\b[^.;]{0,40}sponsor\\w*"
+      ]
+    },
+    {
+      "id": "no_sponsorship",
+      "label": "No visa sponsorship, CPT/OPT not mentioned",
+      "patterns": [
+        "\\b(?:not|no|cannot|unable to|without)\\b[^.;,]{0,50}sponsor\\w*(?: h-?1b)?",
+        "sponsorship (?:is )?(?:not (?:available|offered|provided)|unavailable)"
+      ]
+    }
+  ],
+  "green": [
+    {
+      "id": "student_auth_accepted",
+      "label": "Says CPT, OPT or F-1 is welcome",
+      "patterns": [
+        "\\b(?:cpt|opt(?! out| in)|f-?1|international students?)\\b[^.;]{0,60}\\b(?:welcomed?|accept\\w*|eligible|considered|encouraged|support\\w*|okay|ok)\\b",
+        "\\b(?:welcomes?|accept\\w*|consider\\w*|support\\w*|open to|encourage\\w*|hires?|eligible (?:for|through|via))\\b[^.;]{0,60}\\b(?:cpt|opt(?! out| in)|f-?1|international students?)\\b",
+        "\\bcandidates (?:who have|with|on)\\b[^.;]{0,60}\\b(?:cpt|opt)\\b",
+        "\\bcpt\\)? for f-?1\\b"
+      ]
+    },
+    {
+      "id": "sponsorship_offered",
+      "label": "Says visa sponsorship is available",
+      "patterns": [
+        "sponsorship(?: is| may be|:)? (?:available|offered|provided|considered)",
+        "\\b(?:will|can|able to|happy to|willing to) (?:consider )?sponsor"
+      ]
+    }
+  ],
+  "grey_general": [
+    {
+      "id": "generic_authorization",
+      "label": "Generic \"authorized to work\" wording",
+      "patterns": [
+        "(?:authorized|authorization|eligible|eligibility|right) to work",
+        "work authorization"
+      ]
+    }
+  ],
+  "fallback": {
+    "silent": "No clear work authorization wording found",
+    "conflicting": "Mixed signals in the same posting"
+  }
+}

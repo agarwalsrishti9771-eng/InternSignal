@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InternSignal</title>
+<style>
+:root{color-scheme:light;--page:#fff6e0;--card:#fffdf7;--ink:#12302a;--soft:#4f655d;--line:#e8d6a8;--green:#1a9450;--grey:#84928c;--red:#cf3b3b;--hi:#12453a}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b2620;--card:#113830;--ink:#fff6e0;--soft:#b3c9c0;--line:#22564a;--green:#2fb365;--grey:#93a39d;--red:#e85c5c;--hi:#ffd23f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,h3,p{margin:0}
+h2{font-size:1.45rem;line-height:1.2;letter-spacing:-.01em}
+.soft{color:var(--soft)}
+button,textarea,select,input{font:inherit}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+
+/* The hallway. Its colours follow the signal. */
+.hall{--w1:#154d41;--w2:#12453a;--floor:#0b2c25;--lamp:#37d67a;color:#fff6e0;position:relative;overflow:hidden;transition:background-color .6s;background:var(--w2)}
+.hall.Green{--w1:#17684a;--w2:#125a3f;--floor:#0a3626;--lamp:#4dff97}
+.hall.Grey{--w1:#56645f;--w2:#4b5853;--floor:#2f3935;--lamp:#eef5f2}
+.hall.Red{--w1:#8c2d2d;--w2:#7a2525;--floor:#4a1515;--lamp:#ff7070}
+.hall::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--w1) 0 36px,var(--w2) 36px 72px)}
+.hall::after{content:"";position:absolute;left:0;right:0;bottom:0;height:92px;background:var(--floor)}
+.scene{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr 1fr;gap:40px;padding-top:44px;align-items:end;min-height:600px}
+.left{padding-bottom:44px;align-self:center}
+h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1;letter-spacing:-.035em}
+.tag{color:#ffd23f;font-size:1.3rem;margin:8px 0 22px}
+.board{background:#fffaf0;color:#12302a;border-radius:14px;padding:18px}
+.board label{font-weight:700;display:block;margin-bottom:8px}
+textarea{width:100%;height:104px;resize:vertical;border:2px solid #d9c48f;border-radius:9px;padding:11px;background:#fff;color:#12302a}
+.tries{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tries button{border:0;border-radius:8px;padding:8px 14px;color:#fff;cursor:pointer;font-weight:600;font-size:.92rem}
+.tries .g{background:#157a42}.tries .y{background:#5d6a65}.tries .r{background:#b93030}
+.verdict{margin-top:16px;min-height:112px}
+.verdict b{font-size:2rem;line-height:1.15;display:block}
+.verdict q{opacity:.9}
+.gatebox{position:relative;height:540px;display:flex;justify-content:center;align-items:flex-end;padding-bottom:58px}
+.lamp{position:absolute;top:0;left:50%;width:62px;height:62px;margin-left:-31px;border-radius:50%;background:var(--lamp);border:9px solid #0a1f1a;box-shadow:0 0 70px 26px color-mix(in srgb,var(--lamp) 60%,transparent);transition:background .4s,box-shadow .4s}
+.gate{position:relative;width:236px;height:392px;border:14px solid #f3dfb8;border-bottom:0;background:linear-gradient(#ffe9a8,#ffb347);perspective:1100px}
+.city{position:absolute;inset:auto 0 0 0;height:62%;display:flex;align-items:flex-end;gap:5px;padding:0 8px;overflow:hidden}
+.city i{flex:1;background:#f08a3c;opacity:.8}
+.sun{position:absolute;right:26px;top:56px;width:62px;height:62px;border-radius:50%;background:#fff6d8}
+.leaf{position:absolute;inset:0;transform-origin:left;transition:transform .8s cubic-bezier(.3,1.2,.5,1),background-color .45s;background:#1fa85a;display:grid;place-items:center;font-size:7rem;font-weight:800;color:#fff;
+  box-shadow:inset 0 0 0 16px #0002,inset 0 0 0 19px #ffffff22}
+.leaf::after{content:"";position:absolute;right:16px;top:52%;width:16px;height:16px;border-radius:50%;background:#ffd23f}
+.Green .leaf{background:#1fa85a;transform:rotateY(-118deg)}
+.Grey .leaf{background:#84928c;transform:rotateY(-28deg)}
+.Red .leaf{background:#d13b3b;transform:none}
+.bar{position:absolute;left:-36px;right:-36px;top:48%;height:34px;border-radius:5px;background:#5a3a22;opacity:0;transform:translateY(-60px);transition:.45s;display:grid;place-items:center}
+.bar span{width:46px;height:42px;border-radius:8px;background:#ffd23f;position:relative}
+.bar span::before{content:"";position:absolute;left:9px;top:-20px;width:16px;height:20px;border:6px solid #ffd23f;border-bottom:0;border-radius:14px 14px 0 0}
+.Red .bar{opacity:1;transform:none}
+.kid{position:absolute;bottom:26px;left:50%;width:74px;transition:transform .9s ease;transform:translateX(60px)}
+.Green .kid{transform:translateX(-30px)}
+.Grey .kid{transform:translateX(108px)}
+.Red .kid{transform:translateX(170px)}
+
+/* Everything below */
+.doors .m{width:42px;height:60px;font-size:27px;line-height:55px}.doors .m.Green::before{width:16px}.doors .m.Red::before{top:24px;height:10px}
+section{margin-top:44px}
+.head{margin-bottom:16px}
+.head p{max-width:75ch}
+.note{border-left:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:24px;font-size:.95rem}
+.gates{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pick{display:flex;gap:18px;align-items:center;text-align:left;border:3px solid transparent;border-radius:16px;padding:18px 20px;cursor:pointer;color:#fff}
+.pick.Green{background:#157a42}.pick.Grey{background:#5d6a65}.pick.Red{background:#b93030}
+.pick b{display:block;font-size:2.7rem;line-height:1}
+.pick[aria-pressed=true]{border-color:#ffd23f}
+.pick[aria-pressed=true] em::after{content:". Showing only these."}
+.pick em{font-style:normal;font-size:.92rem}
+.m{display:inline-block;flex:none;position:relative;width:30px;height:44px;border:3px solid #dcbf85;border-bottom:0;overflow:hidden;background:#ffc862;color:#fff;font-weight:800;font-size:19px;line-height:40px;text-align:center}
+.m.Green::before{content:"";position:absolute;left:0;top:0;bottom:0;width:11px;background:#1a9450;clip-path:polygon(0 0,100% 12%,100% 100%,0 100%)}
+.m.Grey{background:#84928c}.m.Grey::before{content:"?"}
+.m.Red{background:#cf3b3b}.m.Red::before{content:"";position:absolute;left:-3px;right:-3px;top:17px;height:8px;background:#4a2c17}
+.pick .m{width:58px;height:86px;font-size:40px;line-height:80px;border-width:5px}
+.pick .m.Green::before{width:23px}.pick .m.Red::before{top:34px;height:14px}
+.two{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
+.stack{display:grid;gap:20px;align-content:start}
+.half{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.lane{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:end;padding:9px 0;border-bottom:7px solid var(--line)}
+.lane>span{font-size:.95rem;align-self:center;line-height:1.25}
+.doors{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:-9px}
+.doors button{padding:0;border:0;background:none;cursor:pointer;line-height:0;transition:transform .2s,opacity .25s}
+.doors button:hover{transform:translateY(-4px)}
+.doors button[aria-pressed=true] .m{border-color:var(--hi);box-shadow:0 0 0 3px var(--hi)}
+.dim{opacity:.16}
+#detail{position:sticky;top:16px;align-self:start;border-top:12px solid var(--grey);transition:border-color .3s}
+#detail.Green{border-top-color:var(--green)}#detail.Red{border-top-color:var(--red)}
+#detail h3{font-size:1.3rem;line-height:1.25;margin:4px 0}
+#detail blockquote{margin:14px 0;font-size:1.12rem;line-height:1.45}
+.ask{background:var(--page);border-radius:10px;padding:14px;margin-top:14px;font-size:.95rem}
+.act{display:inline-block;background:#12453a;color:#fff6e0;border:0;border-radius:9px;padding:9px 16px;cursor:pointer;text-decoration:none;font-weight:600;font-size:.95rem;margin:10px 8px 0 0}
+.why{display:grid;grid-template-columns:1fr 34px;gap:4px 10px;padding:8px 0}
+.why b{text-align:right;font-variant-numeric:tabular-nums}
+.why i{grid-column:1/-1;height:14px;border-radius:0 5px 5px 0}
+i.Green{background:var(--green)}i.Grey{background:var(--grey)}i.Red{background:var(--red)}
+.pair{padding:12px 0;border-bottom:1px solid var(--line)}
+.pair:last-child{border:0}
+.pair div{display:flex;gap:12px;align-items:center;margin-top:8px;font-size:.95rem}
+.squares{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.squares i{width:28px;height:28px;border-radius:6px;background:var(--green);color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center;font-size:.9rem}
+.squares i.x{background:var(--red)}
+.big{font-size:2.6rem;font-weight:800;line-height:1.1}
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.filters label{display:grid;gap:4px;font-size:.88rem;color:var(--soft)}
+.filters select,.filters input{color:var(--ink);background:var(--page);border:1px solid var(--grey);border-radius:8px;padding:9px 11px}
+.scroll{overflow:auto;max-height:520px}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--card);color:var(--soft)}
+td a{color:inherit;font-weight:600}
+.chip{display:inline-block;color:#fff;border-radius:6px;padding:2px 10px;font-weight:600}
+.chip.Green{background:#157a42}.chip.Grey{background:#5d6a65}.chip.Red{background:#b93030}
+footer{margin:40px 0 56px;color:var(--soft);font-size:.93rem}
+@media(max-width:900px){.scene,.two,.half{grid-template-columns:1fr}.scene{gap:0}.left{padding-bottom:8px}.gatebox{height:470px}.gate{height:330px;width:200px}#detail{position:static}}
+@media(max-width:640px){.wrap{padding:0 16px}.gates{grid-template-columns:1fr}.lane{grid-template-columns:1fr;gap:8px}.pick b{font-size:2.1rem}.Red .kid{transform:translateX(104px)}.Grey .kid{transform:translateX(90px)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hall" id="hall">
+  <div class="wrap scene">
+    <div class="left">
+      <h1>InternSignal</h1>
+      <p class="tag">Less searching. More opportunities.</p>
+      <div class="board">
+        <label for="t">Paste an internship posting. The gate shows if international students can get in.</label>
+        <textarea id="t"></textarea>
+        <div class="tries" id="tries"></div>
+      </div>
+      <div class="verdict" aria-live="polite"><b id="sig"></b><span id="why"></span><div id="ev"></div></div>
+    </div>
+    <div class="gatebox" aria-hidden="true">
+      <div class="lamp"></div>
+      <div class="gate">
+        <div class="sun"></div>
+        <div class="city"><i style="height:52%"></i><i style="height:78%"></i><i style="height:60%"></i><i style="height:96%"></i><i style="height:48%"></i></div>
+        <div class="leaf" id="leaf"></div>
+        <div class="bar"><span></span></div>
+      </div>
+      <svg class="kid" viewBox="0 0 74 150"><path d="M30 142V98M45 142V98" stroke="#1d3557" stroke-width="13" stroke-linecap="round"/><rect x="17" y="44" width="41" height="64" rx="15" fill="#ff7a59"/><rect x="21" y="49" width="33" height="46" rx="10" fill="#ffd23f"/><rect x="28" y="72" width="19" height="14" rx="3" fill="#e0a800"/><circle cx="37" cy="26" r="18" fill="#3b2314"/><circle cx="40" cy="7" r="7" fill="#3b2314"/></svg>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<p class="note" id="note"></p>
+
+<section>
+  <div class="head"><h2>Pick a gate</h2><p class="soft">Choose one to highlight its doors and filter the table below. Choose it again to see them all.</p></div>
+  <div class="gates" id="gates"></div>
+</section>
+
+<section class="two">
+  <div class="card">
+    <div class="head"><h2>The hallway</h2><p class="soft">Every door is one posting. Click a door to see what it says.</p></div>
+    <div id="lanes"></div>
+  </div>
+  <div class="card" id="detail" aria-live="polite"></div>
+</section>
+
+<section class="half">
+  <div class="stack">
+  <div class="card"><div class="head"><h2>What the signs say</h2><p class="soft">The wording behind each signal, by number of postings.</p></div><div id="reasons"></div></div>
+  <div class="card" id="score"></div>
+  </div>
+  <div class="card" id="pairs-card"><div class="head"><h2>Same employer, different doors</h2><p class="soft">Why it pays to read each posting, not just the company name.</p></div><div id="pairs"></div></div>
+</section>
+
+<section class="card">
+  <h2>All postings</h2>
+  <div class="filters">
+    <label>Signal<select id="fs"><option value="">All</option><option>Green</option><option>Grey</option><option>Red</option></select></label>
+    <label>Industry<select id="fi"><option value="">All</option></select></label>
+    <label>Search<input id="fq" type="search" placeholder="Title, employer or location"></label>
+  </div>
+  <p class="soft" id="shown" aria-live="polite"></p>
+  <div class="scroll" tabindex="0" aria-label="Postings table"><table><thead><tr><th>Signal</th><th>Role</th><th>Employer</th><th>Location</th><th>What it says</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<footer>A green signal describes the employer's wording only. It doesn't mean you are authorized to work. CPT and OPT decisions depend on your program and your school's international student office. This isn't legal advice.</footer>
+</main>
+<script>
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id), S = ["Green","Grey","Red"];
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const n = D.postings.length, link = u => /^https?:\/\//.test(u);
+
+// Same steps as src/classify.py, using the same rules file.
+function normalize(t){
+  t = t.toLowerCase().replace(/\u2019/g,"'").replace(/can't/g,"cannot").replace(/won't/g,"will not").replace(/n't/g," not");
+  return t.replace(/\bu\.\s?s\.?(?=\W|$)/g,"us").replace(/\bunited states\b/g,"us").replace(/\s+/g," ").trim();
+}
+function cut(t, rules){
+  const hits = [];
+  for (const r of rules) for (const p of r.patterns){
+    const m = t.match(new RegExp(p));
+    if (m){ hits.push({id:r.id,label:r.label,evidence:m[0].trim()}); t = t.replace(new RegExp(p,"g")," "); }
+  }
+  return [hits, t];
+}
+function classify(raw){
+  const R = D.rules; let t = normalize(raw), red, spon, green, gen;
+  for (const r of R.neutral) t = t.replace(new RegExp(r.pattern,"g"), r.replace);
+  [red,t] = cut(t,R.red); [spon,t] = cut(t,R.grey_sponsorship); [green,t] = cut(t,R.green); [gen,t] = cut(t,R.grey_general);
+  if (red.length && green.length) return {signal:"Grey",label:R.fallback.conflicting,evidence:red[0].evidence+" / "+green[0].evidence};
+  for (const [s,h] of [["Red",red],["Green",green],["Grey",spon],["Grey",gen]]) if (h.length) return {signal:s,...h[0]};
+  return {signal:"Grey",label:R.fallback.silent,evidence:""};
+}
+
+// The gate
+const SAY = {Green:"Gate open", Grey:"Knock and ask", Red:"Gate locked"};
+function check(){
+  const v = $("t").value, empty = !v.trim(), c = classify(v);
+  $("hall").className = "hall " + (empty ? "Grey" : c.signal);
+  $("leaf").textContent = empty || c.signal === "Grey" ? "?" : "";
+  $("sig").textContent = empty ? "Waiting for a posting" : SAY[c.signal] + " (" + c.signal + ")";
+  $("why").textContent = empty ? "Paste some text to test the gate." : c.label;
+  $("ev").textContent = !empty && c.evidence ? "Matched: \u201c" + c.evidence + "\u201d" : "";
+}
+const TRY = [["g","Try a green one","We accept candidates on CPT or OPT. We are not able to sponsor H-1B visas for this role."],
+  ["y","Try a grey one","We do not sponsor work visas for this internship."],["r","Try a red one","This internship is open only to U.S. citizens."]];
+let demo = [];
+const stop = () => { demo.forEach(clearTimeout); demo = []; };
+TRY.forEach(([c,name,text]) => { const b = el("button",name,c); b.type="button"; b.onclick=()=>{ stop(); $("t").value=text; check(); }; $("tries").append(b); });
+$("t").addEventListener("focus", stop); $("t").addEventListener("input", check);
+$("t").value = TRY[0][2]; check();
+// On load the gate runs through all three signals once, then rests on green.
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) demo = [2,1,0].map((k,i) => setTimeout(() => { $("t").value = TRY[k][2]; check(); }, 1800 + i*2400));
+
+$("note").textContent = D.is_sample ? "Demo data. These sample postings were written to test the tool and don't describe real employers. The gate works on any text you paste."
+  : n + " real postings, collected 25 December 2026. They were picked because they mention work authorization, so the numbers describe this set, not the whole internship market. Postings change or close, so check the source before applying.";
+
+// Pick a gate
+let pick = "";
+const QUIET = {Green:"open to CPT, OPT or sponsorship", Grey:"unclear, worth asking", Red:"closed to most F-1 students"};
+S.forEach(s => {
+  const m = D.mix.find(x => x.signal === s) || {postings:0}, b = el("button",null,"pick "+s), t = el("span");
+  b.type = "button"; b.dataset.s = s; b.setAttribute("aria-pressed","false");
+  t.append(el("b",m.postings), el("span",s+": "+QUIET[s]), el("br"), el("em",Math.round(100*m.postings/n)+"% of this set"));
+  b.append(el("span",null,"m "+s), t); b.onclick = () => { pick = pick === s ? "" : s; $("fs").value = pick; filter(); }; $("gates").append(b);
+});
+
+// The hallway
+function door(p){ const b = el("button"); b.type="button"; b.dataset.id=p.posting_id; b.title=p.employer+": "+p.title; b.setAttribute("aria-label",p.signal+", "+p.employer+", "+p.title); b.setAttribute("aria-pressed","false"); b.append(el("span",null,"m "+p.signal)); b.onclick=()=>show(p); return b; }
+D.industries.map(i => i.industry).sort((a,b) => D.postings.filter(p=>p.industry===b).length - D.postings.filter(p=>p.industry===a).length).forEach(ind => {
+  const list = D.postings.filter(p => p.industry === ind).sort((a,b) => S.indexOf(a.signal)-S.indexOf(b.signal));
+  const lane = el("div",null,"lane"), d = el("div",null,"doors"); d.append(...list.map(door)); lane.append(el("span",ind+" ("+list.length+")"), d); $("lanes").append(lane);
+});
+const ASK = "Hi, I'm an F-1 student and very interested in this internship. My school would authorize my work through CPT, so no visa sponsorship is needed for the internship itself. Would you consider applicants on CPT?";
+function show(p){
+  document.querySelectorAll(".doors button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === p.posting_id));
+  const box = $("detail"); box.className = "card " + p.signal;
+  box.replaceChildren(el("span",p.signal+": "+SAY[p.signal].toLowerCase(),"chip "+p.signal), el("h3",p.title), el("p",[p.employer,p.location].filter(x=>x&&x!=="Not shown").join(", "),"soft"),
+    el("blockquote", p.authorization_text ? "\u201c"+p.authorization_text+"\u201d" : "No wording in the posting."), el("p",p.label));
+  if (link(p.source_url)){ const a = el("a","Open the posting","act"); a.href=p.source_url; a.target="_blank"; a.rel="noopener"; box.append(a); }
+  if (p.signal === "Grey"){
+    const q = el("div",null,"ask"), b = el("button","Copy this question","act"); b.type="button";
+    b.onclick = () => navigator.clipboard.writeText(ASK).then(() => b.textContent="Copied", () => b.textContent="Select the text to copy it");
+    q.append(el("b","Ask the recruiter"), el("p",ASK), b); box.append(q, el("p","Check with your international student office first that CPT is possible for you.","soft"));
+  }
+}
+
+// Wording
+const top1 = Math.max(...D.reasons.map(r => r.postings));
+D.reasons.forEach(r => { const d = el("div",null,"why"), i = el("i",null,r.signal); i.style.width = 100*r.postings/top1+"%"; d.dataset.s = r.signal; d.append(el("span",r.label+" ("+r.signal+")"), el("b",r.postings), i); $("reasons").append(d); });
+
+// Same employer, different doors
+const by = {}; D.postings.forEach(p => (by[p.employer] ??= []).push(p));
+const mixed = Object.entries(by).filter(([,l]) => new Set(l.map(p => p.signal)).size > 1);
+mixed.forEach(([name,l]) => { const d = el("div",null,"pair"); d.append(el("b",name)); l.forEach(p => { const r = el("div"); r.append(el("span",null,"m "+p.signal), el("span",p.title+": \u201c"+p.authorization_text+"\u201d")); d.append(r); }); $("pairs").append(d); });
+if (!mixed.length) $("pairs").append(el("p","No employer has mixed signals in this data."));
+
+// Score on held-back postings
+const held = D.postings.filter(p => p.split === "test");
+if (held.length){
+  const ok = held.filter(p => p.signal === p.expected_signal).length, sq = el("div",null,"squares");
+  held.forEach(p => { const y = p.signal === p.expected_signal, i = el("i", y ? "\u2713" : "\u2717", y ? "" : "x"); i.title = p.employer+": "+(y ? "correct" : "should be "+p.expected_signal+", rules said "+p.signal); sq.append(i); });
+  $("score").append(el("h2","How often is the gate right?"), el("p",ok+" of "+held.length,"big"), el("p","Correct on postings that were kept aside while the rules were being improved. Each square is one posting. It's a small test, so expect more mistakes on new wording."), sq,
+    el("p","Point at a square to see the employer. Correct answers were labelled with AI help and still need a human review.","soft"));
+} else $("score").hidden = true;
+
+// Table and filters
+[...new Set(D.postings.map(p => p.industry))].sort().forEach(x => $("fi").append(el("option",x)));
+function filter(){
+  pick = $("fs").value; const q = $("fq").value.toLowerCase(), ind = $("fi").value;
+  const list = D.postings.filter(p => (!pick||p.signal===pick) && (!ind||p.industry===ind) && (p.title+" "+p.employer+" "+p.location).toLowerCase().includes(q));
+  const ids = new Set(list.map(p => p.posting_id));
+  document.querySelectorAll(".pick").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === pick));
+  document.querySelectorAll(".doors button").forEach(b => b.classList.toggle("dim", !ids.has(b.dataset.id)));
+  document.querySelectorAll(".why").forEach(d => d.classList.toggle("dim", !!pick && d.dataset.s !== pick));
+  $("shown").textContent = list.length ? list.length+" of "+n+" shown" : "No postings match these filters.";
+  $("rows").replaceChildren(...list.map(p => {
+    const tr = el("tr"), a = el("td"), b = el("td"), c = el("td",p.authorization_text); a.append(el("span",p.signal,"chip "+p.signal));
+    if (link(p.source_url)){ const l = el("a",p.title); l.href=p.source_url; l.target="_blank"; l.rel="noopener"; b.append(l); } else b.append(p.title);
+    c.append(el("div",p.label,"soft")); tr.append(a,b,el("td",p.employer),el("td",p.location),c); return tr;
+  }));
+}
+["fs","fi","fq"].forEach(i => $(i).addEventListener("input",filter));
+filter(); show(D.postings.find(p => p.signal === "Green") || D.postings[0]);
+</script>
+</body>
+</html>
