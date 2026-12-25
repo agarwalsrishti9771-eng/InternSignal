@@ -7,7 +7,7 @@
 <img alt="Data: 50 real postings" src="https://img.shields.io/badge/Data-50%20real%20postings-7f8d88?style=for-the-badge&labelColor=12453a">
 </p>
 
-<h3 align="center"><a href="https://YOUR-USERNAME.github.io/internsignal/">Open the live dashboard and try a door</a></h3>
+<h3 align="center"><a href="https://agarwalsrishti9771-eng.github.io/InternSignal/">Open the live dashboard and try a door</a></h3>
 
 International students often read a whole internship posting before finding out they can't apply, or never find out at all. InternSignal reads what the employer wrote about work authorization and shows which doors are open.
 
