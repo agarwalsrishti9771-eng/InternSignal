@@ -81,12 +81,7 @@ One known miss: the Met's "open to international applicants" comes out Grey.
 
 The expected signals were labelled with AI help before the rules were run, and they still need a human review.
 
-## 🧭 Next steps
 
-- [ ] Review all 50 expected signals by hand
-- [ ] Add full-text postings, including ones that say nothing about work authorization
-- [ ] Collect a random sample, so shares by industry mean something
-- [ ] Test the rules on a fresh set of postings
 
 ## ⚠️ Limits
 
